@@ -8,6 +8,7 @@ namespace Day1Benchmark;
 
 [SimpleJob(RuntimeMoniker.NativeAot10_0)]
 [MinColumn, MaxColumn, MeanColumn, MedianColumn]
+[UnicodeConsoleLogger]
 public class BenchmarkedPuzzleRunner
 {
     [Benchmark]
