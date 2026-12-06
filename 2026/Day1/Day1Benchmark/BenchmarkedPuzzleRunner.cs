@@ -1,10 +1,13 @@
 using BenchmarkDotNet.Attributes;
+using BenchmarkDotNet.Jobs;
 
 using Common;
 using Day1;
 
 namespace Day1Benchmark;
 
+[SimpleJob(RuntimeMoniker.NativeAot10_0)]
+[MinColumn, MaxColumn, MeanColumn, MedianColumn]
 public class BenchmarkedPuzzleRunner
 {
     [Benchmark]

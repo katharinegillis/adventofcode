@@ -1,11 +1,18 @@
 <Solution>
     <Folder Name="/Day1/">
-        <Project Path="Day1/Benchmark/Benchmark.csproj" />
+        <Project Path="Day1/Runner/Runner.csproj" />
+        <Project Path="Day1/Day1Benchmark/Day1Benchmark.csproj" />
         <Project Path="Day1/Day1/Day1.csproj" />
     </Folder>
     <Folder Name="/Day2/">
         <Project Path="Day2/Runner/Runner.csproj" />
+        <Project Path="Day2/Day2Benchmark/Day2Benchmark.csproj" />
+        <Project Path="Day2/Day2/Day2.csproj" />
+    </Folder>
+    <Folder Name="/Day3/">
+        <Project Path="Day3/Day3/Day3.csproj" />
+        <Project Path="Day3/Day3Benchmark/Day3Benchmark.csproj" />
+        <Project Path="Day3/Runner/Runner.csproj" />
     </Folder>
     <Project Path="Common/Common.csproj" />
-    <Project Path="Day2/Day2/Day2.csproj" />
 </Solution>
