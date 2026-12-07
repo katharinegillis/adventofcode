@@ -14,5 +14,10 @@
         <Project Path="Day3/Day3Benchmark/Day3Benchmark.csproj" />
         <Project Path="Day3/Runner/Runner.csproj" />
     </Folder>
+    <Folder Name="/Day4/">
+        <Project Path="Day4/Day4/Day4.csproj" />
+        <Project Path="Day4/Runner/Runner.csproj" />
+        <Project Path="Day4/Day4Benchmark/Day4Benchmark.csproj" />
+    </Folder>
     <Project Path="Common/Common.csproj" />
 </Solution>
