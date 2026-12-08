@@ -11,8 +11,8 @@ namespace Day4Benchmark;
 public class BenchmarkedPuzzleRunner
 {
     [Benchmark]
-    public Result<int, Error> Part1() => new PuzzleRunner().Part1();
+    public Result<int, Error> Part1() => PuzzleRunner.Part1();
 
     [Benchmark]
-    public Result<int, Error> Part2() => new PuzzleRunner().Part2();
+    public Result<int, Error> Part2() => PuzzleRunner.Part2();
 }

@@ -5,9 +5,7 @@ class Program
 {
     static int Main()
     {
-        PuzzleRunner runner = new();
-
-        Result<int, Error> part1Result = runner.Part1();
+        Result<int, Error> part1Result = PuzzleRunner.Part1();
 
         if (!part1Result.IsOk)
         {
@@ -18,7 +16,7 @@ class Program
 
         Console.WriteLine("Part 1: {0}", part1Result.Value);
 
-        Result<int, Error> part2Result = runner.Part2();
+        Result<int, Error> part2Result = PuzzleRunner.Part2();
 
         if (!part2Result.IsOk)
         {
