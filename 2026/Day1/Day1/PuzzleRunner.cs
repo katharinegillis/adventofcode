@@ -4,7 +4,7 @@ namespace Day1;
 
 public class PuzzleRunner
 {
-    private Result<Dictionary<string, int>, Error> GetIdsWithCount()
+    private static Result<Dictionary<string, int>, Error> GetIdsWithCount()
     {
         if (!File.Exists("input.txt"))
         {
@@ -16,22 +16,23 @@ public class PuzzleRunner
 
         IEnumerable<string> lines = File.ReadLines("input.txt");
 
-        Dictionary<string, int> idsWithCount = new Dictionary<string, int>();
+        Dictionary<string, int> idsWithCount = [];
 
         foreach (string line in lines)
         {
-            if (!idsWithCount.ContainsKey(line))
+            if (!idsWithCount.TryGetValue(line, out int value))
             {
-                idsWithCount[line] = 0;
+                value = 0;
+                idsWithCount[line] = value;
             }
 
-            idsWithCount[line]++;
+            idsWithCount[line] = ++value;
         }
 
         return idsWithCount;
     }
 
-    public Result<int, Error> Part1()
+    public static Result<int, Error> Part1()
     {
         Result<Dictionary<string, int>, Error> result = GetIdsWithCount();
 
@@ -57,10 +58,10 @@ public class PuzzleRunner
             };
         }
 
-        return Int32.Parse(first.Key) * Int32.Parse(second.Key) * Int32.Parse(third.Key);
+        return int.Parse(first.Key) * int.Parse(second.Key) * int.Parse(third.Key);
     }
 
-    public Result<int, Error> Part2()
+    public static Result<int, Error> Part2()
     {
         Result<Dictionary<string, int>, Error> result = GetIdsWithCount();
 
@@ -86,6 +87,6 @@ public class PuzzleRunner
             };
         }
 
-        return Int32.Parse(first.Key) * Int32.Parse(second.Key) * Int32.Parse(third.Key);
+        return int.Parse(first.Key) * int.Parse(second.Key) * int.Parse(third.Key);
     }
 }

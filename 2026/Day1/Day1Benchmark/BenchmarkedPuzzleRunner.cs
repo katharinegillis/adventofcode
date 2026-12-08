@@ -1,6 +1,5 @@
 using BenchmarkDotNet.Attributes;
 using BenchmarkDotNet.Jobs;
-
 using Common;
 using Day1;
 
@@ -12,8 +11,12 @@ namespace Day1Benchmark;
 public class BenchmarkedPuzzleRunner
 {
     [Benchmark]
-    public Result<int, Error> Part1() => (new PuzzleRunner()).Part1();
+#pragma warning disable CA1822
+    public Result<int, Error> Part1() => PuzzleRunner.Part1();
+#pragma warning restore CA1822
 
     [Benchmark]
-    public Result<int, Error> Part2() => (new PuzzleRunner()).Part2();
+#pragma warning disable CA1822
+    public Result<int, Error> Part2() => PuzzleRunner.Part2();
+#pragma warning restore CA1822
 }

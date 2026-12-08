@@ -4,7 +4,7 @@ namespace Day2;
 
 public class PuzzleRunner
 {
-    private Result<string, Error> GetWaypoints()
+    private static Result<string, Error> GetWaypoints()
     {
         if (!File.Exists("input.txt"))
         {
@@ -33,7 +33,7 @@ public class PuzzleRunner
             .Replace('v', '6');
     }
 
-    public Result<int, Error> Part1()
+    public static Result<int, Error> Part1()
     {
         Result<string, Error> result = GetWaypoints();
 
@@ -49,7 +49,7 @@ public class PuzzleRunner
 
         foreach (char nextWaypoint in waypoints)
         {
-            int nextWaypointInt = Int32.Parse("" + nextWaypoint);
+            int nextWaypointInt = int.Parse("" + nextWaypoint);
 
             int travelDistance = nextWaypointInt - lastWaypointInt;
             if (travelDistance <= 0)
@@ -65,7 +65,7 @@ public class PuzzleRunner
         return distance;
     }
 
-    public Result<int, Error> Part2()
+    public static Result<int, Error> Part2()
     {
         Result<string, Error> result = GetWaypoints();
 
@@ -76,11 +76,11 @@ public class PuzzleRunner
 
         string waypoints = result.Value;
 
-        Dictionary<int, int> waypointCounts = new Dictionary<int, int>();
+        Dictionary<int, int> waypointCounts = [];
 
         foreach (char nextWaypoint in waypoints)
         {
-            int nextWaypointInt = Int32.Parse("" + nextWaypoint);
+            int nextWaypointInt = int.Parse("" + nextWaypoint);
 
             if (!waypointCounts.ContainsKey(nextWaypointInt))
             {
@@ -94,16 +94,16 @@ public class PuzzleRunner
 
         int lastWaypointInt = 0;
 
-        if (waypointCounts.ContainsKey(1))
+        if (waypointCounts.TryGetValue(1, out int value))
         {
-            distance += (waypointCounts[1]) * 6;
+            distance += value * 6;
 
             lastWaypointInt = 1;
         }
 
-        if (waypointCounts.ContainsKey(6))
+        if (waypointCounts.TryGetValue(6, out int value1))
         {
-            distance += (waypointCounts[6] - 1) * 6;
+            distance += (value1 - 1) * 6;
 
             if (lastWaypointInt == 0 || lastWaypointInt == 1)
             {
@@ -118,9 +118,9 @@ public class PuzzleRunner
             lastWaypointInt = 6;
         }
 
-        if (waypointCounts.ContainsKey(5))
+        if (waypointCounts.TryGetValue(5, out int value2))
         {
-            distance += (waypointCounts[5] - 1) * 6;
+            distance += (value2 - 1) * 6;
 
             if (lastWaypointInt == 0 || lastWaypointInt == 1)
             {
@@ -135,9 +135,9 @@ public class PuzzleRunner
             lastWaypointInt = 5;
         }
 
-        if (waypointCounts.ContainsKey(4))
+        if (waypointCounts.TryGetValue(4, out int value3))
         {
-            distance += (waypointCounts[4] - 1) * 6;
+            distance += (value3 - 1) * 6;
 
             if (lastWaypointInt == 0 || lastWaypointInt == 1)
             {
@@ -152,9 +152,9 @@ public class PuzzleRunner
             lastWaypointInt = 4;
         }
 
-        if (waypointCounts.ContainsKey(3))
+        if (waypointCounts.TryGetValue(3, out int value4))
         {
-            distance += (waypointCounts[3] - 1) * 6;
+            distance += (value4 - 1) * 6;
 
             if (lastWaypointInt == 0 || lastWaypointInt == 1)
             {
@@ -169,9 +169,9 @@ public class PuzzleRunner
             lastWaypointInt = 3;
         }
 
-        if (waypointCounts.ContainsKey(2))
+        if (waypointCounts.TryGetValue(2, out int value5))
         {
-            distance += (waypointCounts[2] - 1) * 6;
+            distance += (value5 - 1) * 6;
 
             if (lastWaypointInt == 0 || lastWaypointInt == 1)
             {
@@ -182,8 +182,6 @@ public class PuzzleRunner
             {
                 distance += 6 - (lastWaypointInt - 2);
             }
-
-            lastWaypointInt = 2;
         }
 
         return distance;

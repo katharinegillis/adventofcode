@@ -4,7 +4,7 @@ namespace Day3;
 
 public class PuzzleRunner
 {
-    private Result<List<List<char>>, Error> GetMap()
+    private static Result<List<List<char>>, Error> GetMap()
     {
         if (!File.Exists("input.txt"))
         {
@@ -14,19 +14,19 @@ public class PuzzleRunner
             };
         }
 
-        List<List<char>> map = new List<List<char>>();
+        List<List<char>> map = [];
 
         IEnumerable<string> lines = File.ReadLines("input.txt");
 
         foreach (string line in lines)
         {
-            map.Add(line.ToCharArray().ToList());
+            map.Add([.. line.ToCharArray()]);
         }
 
         return map;
     }
 
-    public Result<int, Error> Part1()
+    public static Result<int, Error> Part1()
     {
         Result<List<List<char>>, Error> result = GetMap();
 
@@ -37,8 +37,8 @@ public class PuzzleRunner
 
         List<List<char>> map = result.Value;
 
-        int yLength = map.Count();
-        int xLength = map[0].Count();
+        int yLength = map.Count;
+        int xLength = map[0].Count;
 
         int numSquares = 0;
 
@@ -64,7 +64,7 @@ public class PuzzleRunner
         return numSquares;
     }
 
-    public Result<int, Error> Part2()
+    public static Result<int, Error> Part2()
     {
         Result<List<List<char>>, Error> result = GetMap();
 
@@ -75,8 +75,8 @@ public class PuzzleRunner
 
         List<List<char>> map = result.Value;
 
-        int yLength = map.Count();
-        int xLength = map[0].Count();
+        int yLength = map.Count;
+        int xLength = map[0].Count;
 
         int numSquares = 0;
 
